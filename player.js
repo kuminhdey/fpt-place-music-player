@@ -378,17 +378,48 @@
     isExpanding = true; stopRequested = false; btnExpand.classList.add('busy'); btnExpand.textContent = 'Đang mở...';
     let totalClicked = 0, idleRounds = 0, prevCount = tracks.length;
     try {
-      for (let round = 1; round <= 20 && !stopRequested; round++) {
+      for (let round = 1; round <= 35 && !stopRequested; round++) {
         const curScope = findTargetModal(); if (!curScope) break;
-        const buttons = Array.from(curScope.querySelectorAll('button')).filter(b => {
-          if (b.closest('#fpt-mini-music-player') || clickedBtns.has(b)) return false;
-          const t = (b.innerText || b.textContent || '').replace(/\s+/g, ' ').trim();
-          return EXPAND_MORE_RE.test(t) || EXPAND_REPLY_RE.test(t);
-        });
+        const allBtns = Array.from(curScope.querySelectorAll('button')).filter(b => !b.closest('#fpt-mini-music-player') && !b.disabled);
+        const moreBtn = allBtns.find(b => EXPAND_MORE_RE.test((b.innerText || b.textContent || '').replace(/\s+/g, ' ').trim()));
+        const replyBtns = allBtns.filter(b => !clickedBtns.has(b) && EXPAND_REPLY_RE.test((b.innerText || b.textContent || '').replace(/\s+/g, ' ').trim()));
+
         let roundClicks = 0;
-        for (const b of buttons) { if (stopRequested) break; clickedBtns.add(b); try { b.click(); roundClicks++; totalClicked++; await sleep(220); } catch {} }
-        await sleep(750); refreshTracks();
-        if (!roundClicks && tracks.length === prevCount) { if (++idleRounds >= 3) break; } else { idleRounds = 0; prevCount = tracks.length; }
+        for (const b of replyBtns) {
+          if (stopRequested) break;
+          clickedBtns.add(b);
+          try {
+            b.click();
+            roundClicks++;
+            totalClicked++;
+            setStatus(`Đang mở bình luận (${totalClicked} nút) • ${tracks.length} bài...`);
+            await sleep(200);
+          } catch {}
+        }
+
+        if (moreBtn && !stopRequested) {
+          try {
+            moreBtn.click();
+            roundClicks++;
+            totalClicked++;
+            setStatus(`Đang tải thêm bình luận (${totalClicked} nút) • ${tracks.length} bài...`);
+            await sleep(1100);
+          } catch {}
+        } else if (roundClicks > 0) {
+          await sleep(650);
+        } else {
+          await sleep(500);
+        }
+
+        refreshTracks();
+        if (!roundClicks && tracks.length === prevCount && !moreBtn) {
+          if (++idleRounds >= 2) break;
+        } else if (!roundClicks && tracks.length === prevCount) {
+          if (++idleRounds >= 4) break;
+        } else {
+          idleRounds = 0;
+          prevCount = tracks.length;
+        }
       }
       refreshTracks(); setStatus(`✅ Đã mở ${totalClicked} mục • ${tracks.length} bài hát.`);
       setTimeout(() => { if (!isExpanding) setStatus('', false); }, 5000);
