@@ -46,8 +46,8 @@
       tries++;
       const hasModal =
         Array.from(document.querySelectorAll('div.fixed.inset-0')).some(
-          el => el.querySelector('.custom-scrollbar-inside') && el.querySelector('.vp-container')
-        ) || Boolean(document.querySelector('.custom-scrollbar-inside .vp-container'));
+          el => el.querySelector('.custom-scrollbar-inside')
+        ) || Boolean(document.querySelector('.custom-scrollbar-inside'));
 
       if (hasModal) {
         clearInterval(waitTimer);

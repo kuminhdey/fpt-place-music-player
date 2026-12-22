@@ -55,12 +55,10 @@
   function findTargetModal() {
     if (!location.href.includes(TARGET_POST_ID)) return null;
     const modals = Array.from(document.querySelectorAll('div.fixed.inset-0')).filter(
-      el => el.querySelector('.custom-scrollbar-inside') && el.querySelector('.vp-container')
+      el => el.querySelector('.custom-scrollbar-inside')
     );
     if (modals.length > 0) return modals[modals.length - 1];
-    const scrollPanel = document.querySelector('.custom-scrollbar-inside');
-    if (scrollPanel && scrollPanel.querySelector('.vp-container')) return scrollPanel;
-    return null;
+    return document.querySelector('.custom-scrollbar-inside') || null;
   }
 
   function getFiberProps(el) {
@@ -388,9 +386,9 @@
           return EXPAND_MORE_RE.test(t) || EXPAND_REPLY_RE.test(t);
         });
         let roundClicks = 0;
-        for (const b of buttons) { if (stopRequested) break; clickedBtns.add(b); try { b.click(); roundClicks++; totalClicked++; await sleep(180); } catch {} }
-        await sleep(600); refreshTracks();
-        if (!roundClicks && tracks.length === prevCount) { if (++idleRounds >= 2) break; } else { idleRounds = 0; prevCount = tracks.length; }
+        for (const b of buttons) { if (stopRequested) break; clickedBtns.add(b); try { b.click(); roundClicks++; totalClicked++; await sleep(220); } catch {} }
+        await sleep(750); refreshTracks();
+        if (!roundClicks && tracks.length === prevCount) { if (++idleRounds >= 3) break; } else { idleRounds = 0; prevCount = tracks.length; }
       }
       refreshTracks(); setStatus(`✅ Đã mở ${totalClicked} mục • ${tracks.length} bài hát.`);
       setTimeout(() => { if (!isExpanding) setStatus('', false); }, 5000);
