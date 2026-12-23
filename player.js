@@ -194,6 +194,22 @@
     .fp-item.playing .fp-idx { color: #4ade80; font-weight: 700; }
     .fp-title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .fp-empty { padding: 18px 12px; text-align: center; color: #94a3b8; font-size: 12px; line-height: 1.5; }
+    .fp-pi-banner { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border-top: 1px solid #26303d; background: linear-gradient(135deg, #0f1c2e 0%, #162436 100%); }
+    .fp-pi-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .fp-pi-title { font-weight: 800; font-size: 12.5px; color: #fb923c; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; width: fit-content; }
+    .fp-pi-title:hover { color: #fdba74; text-decoration: underline; }
+    .fp-pi-sub { font-size: 11px; color: #cbd5e1; line-height: 1.3; }
+    .fp-pi-cta { font-size: 10.5px; color: #60a5fa; text-decoration: none; font-weight: 600; margin-top: 2px; width: fit-content; }
+    .fp-pi-cta:hover { color: #93c5fd; text-decoration: underline; }
+    .fp-pi-qr-btn { background: #fff; border: 1px solid #334155; border-radius: 6px; padding: 2px; cursor: zoom-in; flex-shrink: 0; line-height: 0; transition: transform .12s; }
+    .fp-pi-qr-btn:hover { transform: scale(1.06); }
+    .fp-pi-qr-btn svg { width: 52px; height: 52px; display: block; }
+    .fp-qr-modal { position: fixed; inset: 0; z-index: 2147483647; background: rgba(0,0,0,.72); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .fp-qr-card { background: #11161d; border: 1px solid #2a3441; border-radius: 14px; padding: 16px 18px; text-align: center; color: #f1f5f9; max-width: 260px; box-shadow: 0 20px 50px rgba(0,0,0,.65); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .fp-qr-card svg { width: 196px; height: 196px; border-radius: 8px; display: block; margin: 10px auto; background: #fff; }
+    .fp-qr-card-title { font-weight: 800; font-size: 15px; color: #fb923c; }
+    .fp-qr-card-sub { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
+    .fp-qr-card-actions { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
     .fp-footer { padding: 5px 12px; border-top: 1px solid #1e2631; background: #0e1319; text-align: center; font-size: 10.5px; color: #64748b; }
     .fp-footer a { color: #94a3b8; text-decoration: none; font-weight: 600; }
     .fp-footer a:hover { color: #4ade80; text-decoration: underline; }
@@ -268,6 +284,83 @@
   searchWrap.appendChild(searchInput);
 
   const listEl = document.createElement('div'); listEl.className = 'fp-list';
+
+  // Pi Hoàn Tiền banner + inline crisp SVG Zalo QR (works 100% offline)
+  const PI_SITE_URL = 'https://pihoantien.io.vn';
+  const PI_ZALO_URL = 'https://zalo.me/g/pqryj65njw2ngqk12f7x';
+  const PI_QR_PATH = 'M1 1.5h7m2 0h1m2 0h1m1 0h1m2 0h4m1 0h7M1 2.5h1m5 0h1m2 0h1m2 0h4m1 0h2m1 0h1m1 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h1m5 0h1m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h2m2 0h4m1 0h4m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h7m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h2m1 0h1m3 0h1m1 0h1m4 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h3m1 0h1m5 0h2M1 9.5h1m1 0h5m4 0h1m3 0h4m1 0h1m1 0h5M1 10.5h1m2 0h3m1 0h1m4 0h2m5 0h4m1 0h1m3 0h1M1 11.5h3m2 0h2m2 0h1m3 0h4m3 0h1m1 0h2M6 12.5h1m3 0h1m1 0h1m1 0h1m1 0h1m5 0h3m1 0h1m1 0h1M2 13.5h1m3 0h2m5 0h1m1 0h4m2 0h1m4 0h2M4 14.5h1m1 0h1m3 0h3m5 0h8m3 0h1M2 15.5h3m1 0h2m1 0h1m1 0h1m1 0h1m2 0h3m4 0h1m1 0h3M1 16.5h3m2 0h1m1 0h2m1 0h1m3 0h1m3 0h1m4 0h1m3 0h1M4 17.5h2m1 0h5m1 0h1m4 0h1m2 0h1m4 0h2M1 18.5h3m1 0h1m6 0h1m1 0h2m1 0h9m1 0h1m1 0h1M1 19.5h1m2 0h2m1 0h4m2 0h7m1 0h1m2 0h2m1 0h1M1 20.5h1m1 0h2m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m2 0h3m3 0h1m2 0h1M1 21.5h1m2 0h1m1 0h5m2 0h1m1 0h4m1 0h6m1 0h3M9 22.5h1m1 0h2m4 0h1m3 0h1m3 0h5M1 23.5h7m2 0h2m1 0h1m2 0h3m1 0h2m1 0h1m1 0h3M1 24.5h1m5 0h1m1 0h2m4 0h1m1 0h1m3 0h1m3 0h1m2 0h2M1 25.5h1m1 0h3m1 0h1m1 0h2m1 0h1m3 0h1m1 0h2m1 0h5m1 0h1M1 26.5h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h1m2 0h3m3 0h4M1 27.5h1m1 0h3m1 0h1m1 0h4m2 0h2m1 0h3m1 0h7M1 28.5h1m5 0h1m2 0h2m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1M1 29.5h7m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m2 0h2';
+  function makeZaloQrSvg() {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 31 31');
+    svg.setAttribute('shape-rendering', 'crispEdges');
+    svg.setAttribute('aria-label', 'Mã QR nhóm Zalo Pi Hoàn Tiền');
+    const bg = document.createElementNS(ns, 'path');
+    bg.setAttribute('fill', '#ffffff');
+    bg.setAttribute('d', 'M0 0h31v31H0z');
+    const fg = document.createElementNS(ns, 'path');
+    fg.setAttribute('stroke', '#000000');
+    fg.setAttribute('d', PI_QR_PATH);
+    svg.append(bg, fg);
+    return svg;
+  }
+  let qrModal = null;
+  function closeQrModal() { if (qrModal) { qrModal.remove(); qrModal = null; } }
+  function openQrModal() {
+    closeQrModal();
+    const overlay = document.createElement('div');
+    overlay.className = 'fp-qr-modal';
+    const card = document.createElement('div');
+    card.className = 'fp-qr-card';
+    const title = document.createElement('div');
+    title.className = 'fp-qr-card-title';
+    title.textContent = 'Pi Hoàn Tiền';
+    const sub = document.createElement('div');
+    sub.className = 'fp-qr-card-sub';
+    sub.textContent = 'Hoàn tiền Shopee & TikTok Shop';
+    const hint = document.createElement('div');
+    hint.className = 'fp-qr-card-sub';
+    hint.textContent = 'Quét mã để vào nhóm Zalo';
+    const actions = document.createElement('div');
+    actions.className = 'fp-qr-card-actions';
+    const openLink = document.createElement('a');
+    openLink.href = PI_ZALO_URL;
+    openLink.target = '_blank';
+    openLink.rel = 'noopener noreferrer';
+    openLink.className = 'fp-btn primary';
+    openLink.style.textDecoration = 'none';
+    openLink.textContent = 'Mở nhóm Zalo';
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'fp-btn';
+    closeBtn.textContent = 'Đóng';
+    closeBtn.addEventListener('click', closeQrModal);
+    actions.append(openLink, closeBtn);
+    card.append(title, sub, makeZaloQrSvg(), hint, actions);
+    overlay.appendChild(card);
+    overlay.addEventListener('click', e => { if (e.target === overlay) closeQrModal(); });
+    document.body.appendChild(overlay);
+    qrModal = overlay;
+  }
+
+  const piBanner = document.createElement('div'); piBanner.className = 'fp-pi-banner';
+  const piInfo = document.createElement('div'); piInfo.className = 'fp-pi-info';
+  const piTitle = document.createElement('a'); piTitle.className = 'fp-pi-title';
+  piTitle.href = PI_SITE_URL; piTitle.target = '_blank'; piTitle.rel = 'noopener noreferrer';
+  piTitle.textContent = 'Pi Hoàn Tiền';
+  const piSub = document.createElement('div'); piSub.className = 'fp-pi-sub';
+  piSub.textContent = 'Hoàn tiền Shopee & TikTok Shop';
+  const piCta = document.createElement('a'); piCta.className = 'fp-pi-cta';
+  piCta.href = PI_ZALO_URL; piCta.target = '_blank'; piCta.rel = 'noopener noreferrer';
+  piCta.textContent = 'Quét mã vào nhóm Zalo →';
+  piInfo.append(piTitle, piSub, piCta);
+
+  const piQrBtn = document.createElement('button'); piQrBtn.type = 'button'; piQrBtn.className = 'fp-pi-qr-btn';
+  piQrBtn.title = 'Bấm để phóng to mã QR nhóm Zalo';
+  piQrBtn.appendChild(makeZaloQrSvg());
+  piQrBtn.addEventListener('click', openQrModal);
+  piBanner.append(piInfo, piQrBtn);
+
   const footer = document.createElement('div'); footer.className = 'fp-footer';
   const footerPrefix = document.createTextNode('made by ');
   const footerLink = document.createElement('a');
@@ -276,7 +369,7 @@
   footerLink.rel = 'noopener noreferrer';
   footerLink.textContent = 'kuminhdey';
   footer.append(footerPrefix, footerLink);
-  body.append(videoWrap, nowRow, seekRow, controls, tabsRow, searchWrap, listEl, footer);
+  body.append(videoWrap, nowRow, seekRow, controls, tabsRow, searchWrap, listEl, piBanner, footer);
   root.append(header, statusBar, body);
   document.body.appendChild(root);
 
@@ -437,7 +530,7 @@
   function onMouseDown(e) { if (e.target.closest('button')) return; dragging = true; const rect = root.getBoundingClientRect(); dx = e.clientX - rect.left; dy = e.clientY - rect.top; root.style.right = 'auto'; root.style.bottom = 'auto'; root.style.left = rect.left + 'px'; root.style.top = rect.top + 'px'; }
   function onMouseMove(e) { if (!dragging) return; root.style.left = Math.max(0, Math.min(window.innerWidth - 80, e.clientX - dx)) + 'px'; root.style.top = Math.max(0, Math.min(window.innerHeight - 40, e.clientY - dy)) + 'px'; }
   function onMouseUp() { dragging = false; }
-  function cleanup() { stopRequested = true; observer.disconnect(); clearTimeout(debounceTimer); window.removeEventListener('mousemove', onMouseMove); window.removeEventListener('mouseup', onMouseUp); destroyHls(); video.pause(); root.remove(); }
+  function cleanup() { stopRequested = true; observer.disconnect(); clearTimeout(debounceTimer); window.removeEventListener('mousemove', onMouseMove); window.removeEventListener('mouseup', onMouseUp); closeQrModal(); destroyHls(); video.pause(); root.remove(); }
   window.__fptPlayerCleanup = cleanup;
 
   header.addEventListener('mousedown', onMouseDown);
