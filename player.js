@@ -194,22 +194,35 @@
     .fp-item.playing .fp-idx { color: #4ade80; font-weight: 700; }
     .fp-title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .fp-empty { padding: 18px 12px; text-align: center; color: #94a3b8; font-size: 12px; line-height: 1.5; }
-    .fp-pi-banner { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border-top: 1px solid #26303d; background: linear-gradient(135deg, #0f1c2e 0%, #162436 100%); }
-    .fp-pi-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-    .fp-pi-title { font-weight: 800; font-size: 12.5px; color: #fb923c; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; width: fit-content; }
-    .fp-pi-title:hover { color: #fdba74; text-decoration: underline; }
-    .fp-pi-sub { font-size: 11px; color: #cbd5e1; line-height: 1.3; }
-    .fp-pi-cta { font-size: 10.5px; color: #60a5fa; text-decoration: none; font-weight: 600; margin-top: 2px; width: fit-content; }
+    @keyframes fpPiFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+    .fp-pi-banner { position: relative; display: flex; align-items: center; gap: 9px; padding: 9px 11px; border-top: 1px solid rgba(251,146,60,.35); background: radial-gradient(circle at 12% 50%, rgba(255,138,0,.22), transparent 55%), linear-gradient(135deg, #0b1930 0%, #112445 55%, #191f36 100%); overflow: hidden; }
+    .fp-pi-art-wrap { position: relative; width: 48px; height: 48px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: radial-gradient(circle, rgba(255,186,0,.22), rgba(255,81,0,.05) 70%); border: 1px solid rgba(255,186,0,.28); text-decoration: none; }
+    .fp-pi-art { width: 44px; height: 44px; object-fit: contain; animation: fpPiFloat 3.2s ease-in-out infinite; filter: drop-shadow(0 3px 6px rgba(0,0,0,.4)); }
+    .fp-pi-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2.5px; }
+    .fp-pi-head { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; min-width: 0; }
+    .fp-pi-mini-mark { width: 15px; height: 15px; object-fit: contain; flex-shrink: 0; }
+    .fp-pi-title { font-weight: 800; font-size: 13px; color: #ffad33; text-decoration: none; white-space: nowrap; }
+    .fp-pi-title:hover { color: #ffd180; text-decoration: underline; }
+    .fp-pi-domain { font-size: 9.5px; font-weight: 700; color: #fff; background: linear-gradient(90deg, #ff7a00, #ff4d00); border-radius: 999px; padding: 1px 6px; text-decoration: none; white-space: nowrap; }
+    .fp-pi-domain:hover { filter: brightness(1.1); }
+    .fp-pi-sub { font-size: 11px; color: #e2e8f0; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fp-pi-badges { display: flex; align-items: center; gap: 4px; margin-top: 1px; flex-wrap: wrap; }
+    .fp-chip { font-size: 9.5px; font-weight: 700; padding: 1px 5px; border-radius: 4px; line-height: 1.2; }
+    .fp-chip-shopee { background: rgba(238,77,45,.2); color: #ff8a65; border: 1px solid rgba(238,77,45,.45); }
+    .fp-chip-tiktok { background: rgba(0,242,234,.12); color: #67e8f9; border: 1px solid rgba(0,242,234,.35); }
+    .fp-pi-cta { font-size: 10.5px; color: #60a5fa; text-decoration: none; font-weight: 700; width: fit-content; margin-left: 1px; }
     .fp-pi-cta:hover { color: #93c5fd; text-decoration: underline; }
-    .fp-pi-qr-btn { background: #fff; border: 1px solid #334155; border-radius: 6px; padding: 2px; cursor: zoom-in; flex-shrink: 0; line-height: 0; transition: transform .12s; }
+    .fp-pi-qr-btn { position: relative; background: #fff; border: 1.5px solid #fb923c; border-radius: 8px; padding: 2px; cursor: zoom-in; flex-shrink: 0; line-height: 0; box-shadow: 0 4px 12px rgba(0,0,0,.35); transition: transform .12s; }
     .fp-pi-qr-btn:hover { transform: scale(1.06); }
-    .fp-pi-qr-btn svg { width: 52px; height: 52px; display: block; }
-    .fp-qr-modal { position: fixed; inset: 0; z-index: 2147483647; background: rgba(0,0,0,.72); display: flex; align-items: center; justify-content: center; padding: 16px; }
-    .fp-qr-card { background: #11161d; border: 1px solid #2a3441; border-radius: 14px; padding: 16px 18px; text-align: center; color: #f1f5f9; max-width: 260px; box-shadow: 0 20px 50px rgba(0,0,0,.65); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    .fp-qr-card svg { width: 196px; height: 196px; border-radius: 8px; display: block; margin: 10px auto; background: #fff; }
-    .fp-qr-card-title { font-weight: 800; font-size: 15px; color: #fb923c; }
+    .fp-pi-qr-btn svg { width: 54px; height: 54px; display: block; border-radius: 5px; }
+    .fp-pi-qr-tag { display: block; text-align: center; font-size: 8.5px; font-weight: 800; color: #0b1930; line-height: 1.25; padding-top: 1px; letter-spacing: .2px; }
+    .fp-qr-modal { position: fixed; inset: 0; z-index: 2147483647; background: rgba(0,0,0,.74); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .fp-qr-card { background: linear-gradient(160deg, #0d1d38 0%, #111827 100%); border: 1px solid rgba(251,146,60,.45); border-radius: 16px; padding: 18px 20px; text-align: center; color: #f1f5f9; max-width: 280px; box-shadow: 0 22px 55px rgba(0,0,0,.68); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .fp-qr-hero { width: 64px; height: 64px; object-fit: contain; display: block; margin: 0 auto 6px; filter: drop-shadow(0 4px 10px rgba(255,138,0,.35)); }
+    .fp-qr-card svg { width: 196px; height: 196px; border-radius: 10px; display: block; margin: 10px auto; background: #fff; padding: 4px; }
+    .fp-qr-card-title { font-weight: 800; font-size: 16px; color: #ffad33; }
     .fp-qr-card-sub { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
-    .fp-qr-card-actions { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
+    .fp-qr-card-actions { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
     .fp-footer { padding: 5px 12px; border-top: 1px solid #1e2631; background: #0e1319; text-align: center; font-size: 10.5px; color: #64748b; }
     .fp-footer a { color: #94a3b8; text-decoration: none; font-weight: 600; }
     .fp-footer a:hover { color: #4ade80; text-decoration: underline; }
@@ -288,6 +301,8 @@
   // Pi Hoàn Tiền banner + inline crisp SVG Zalo QR (works 100% offline)
   const PI_SITE_URL = 'https://pihoantien.io.vn';
   const PI_ZALO_URL = 'https://zalo.me/g/pqryj65njw2ngqk12f7x';
+  const PI_WALLET_IMG = "data:image/webp;base64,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";
+  const PI_MARK_IMG = "data:image/webp;base64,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";
   const PI_QR_PATH = 'M1 1.5h7m2 0h1m2 0h1m1 0h1m2 0h4m1 0h7M1 2.5h1m5 0h1m2 0h1m2 0h4m1 0h2m1 0h1m1 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h1m5 0h1m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h2m2 0h4m1 0h4m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h7m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h2m1 0h1m3 0h1m1 0h1m4 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h3m1 0h1m5 0h2M1 9.5h1m1 0h5m4 0h1m3 0h4m1 0h1m1 0h5M1 10.5h1m2 0h3m1 0h1m4 0h2m5 0h4m1 0h1m3 0h1M1 11.5h3m2 0h2m2 0h1m3 0h4m3 0h1m1 0h2M6 12.5h1m3 0h1m1 0h1m1 0h1m1 0h1m5 0h3m1 0h1m1 0h1M2 13.5h1m3 0h2m5 0h1m1 0h4m2 0h1m4 0h2M4 14.5h1m1 0h1m3 0h3m5 0h8m3 0h1M2 15.5h3m1 0h2m1 0h1m1 0h1m1 0h1m2 0h3m4 0h1m1 0h3M1 16.5h3m2 0h1m1 0h2m1 0h1m3 0h1m3 0h1m4 0h1m3 0h1M4 17.5h2m1 0h5m1 0h1m4 0h1m2 0h1m4 0h2M1 18.5h3m1 0h1m6 0h1m1 0h2m1 0h9m1 0h1m1 0h1M1 19.5h1m2 0h2m1 0h4m2 0h7m1 0h1m2 0h2m1 0h1M1 20.5h1m1 0h2m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m2 0h3m3 0h1m2 0h1M1 21.5h1m2 0h1m1 0h5m2 0h1m1 0h4m1 0h6m1 0h3M9 22.5h1m1 0h2m4 0h1m3 0h1m3 0h5M1 23.5h7m2 0h2m1 0h1m2 0h3m1 0h2m1 0h1m1 0h3M1 24.5h1m5 0h1m1 0h2m4 0h1m1 0h1m3 0h1m3 0h1m2 0h2M1 25.5h1m1 0h3m1 0h1m1 0h2m1 0h1m3 0h1m1 0h2m1 0h5m1 0h1M1 26.5h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h1m2 0h3m3 0h4M1 27.5h1m1 0h3m1 0h1m1 0h4m2 0h2m1 0h3m1 0h7M1 28.5h1m5 0h1m2 0h2m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1M1 29.5h7m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m2 0h2';
   function makeZaloQrSvg() {
     const ns = 'http://www.w3.org/2000/svg';
@@ -312,6 +327,10 @@
     overlay.className = 'fp-qr-modal';
     const card = document.createElement('div');
     card.className = 'fp-qr-card';
+    const heroImg = document.createElement('img');
+    heroImg.className = 'fp-qr-hero';
+    heroImg.src = PI_WALLET_IMG;
+    heroImg.alt = 'Pi Hoàn Tiền';
     const title = document.createElement('div');
     title.className = 'fp-qr-card-title';
     title.textContent = 'Pi Hoàn Tiền';
@@ -336,7 +355,7 @@
     closeBtn.textContent = 'Đóng';
     closeBtn.addEventListener('click', closeQrModal);
     actions.append(openLink, closeBtn);
-    card.append(title, sub, makeZaloQrSvg(), hint, actions);
+    card.append(heroImg, title, sub, makeZaloQrSvg(), hint, actions);
     overlay.appendChild(card);
     overlay.addEventListener('click', e => { if (e.target === overlay) closeQrModal(); });
     document.body.appendChild(overlay);
@@ -344,22 +363,42 @@
   }
 
   const piBanner = document.createElement('div'); piBanner.className = 'fp-pi-banner';
+  const piArtWrap = document.createElement('a'); piArtWrap.className = 'fp-pi-art-wrap';
+  piArtWrap.href = PI_SITE_URL; piArtWrap.target = '_blank'; piArtWrap.rel = 'noopener noreferrer';
+  piArtWrap.title = 'Mở Pi Hoàn Tiền (pihoantien.io.vn)';
+  const piArt = document.createElement('img'); piArt.className = 'fp-pi-art';
+  piArt.src = PI_WALLET_IMG; piArt.alt = 'Pi Hoàn Tiền';
+  piArtWrap.appendChild(piArt);
+
   const piInfo = document.createElement('div'); piInfo.className = 'fp-pi-info';
+  const piHead = document.createElement('div'); piHead.className = 'fp-pi-head';
+  const piMiniMark = document.createElement('img'); piMiniMark.className = 'fp-pi-mini-mark';
+  piMiniMark.src = PI_MARK_IMG; piMiniMark.alt = 'Logo Pi';
   const piTitle = document.createElement('a'); piTitle.className = 'fp-pi-title';
   piTitle.href = PI_SITE_URL; piTitle.target = '_blank'; piTitle.rel = 'noopener noreferrer';
   piTitle.textContent = 'Pi Hoàn Tiền';
+  const piDomain = document.createElement('a'); piDomain.className = 'fp-pi-domain';
+  piDomain.href = PI_SITE_URL; piDomain.target = '_blank'; piDomain.rel = 'noopener noreferrer';
+  piDomain.textContent = 'pihoantien.io.vn';
+  piHead.append(piMiniMark, piTitle, piDomain);
+
   const piSub = document.createElement('div'); piSub.className = 'fp-pi-sub';
   piSub.textContent = 'Hoàn tiền Shopee & TikTok Shop';
+  const piBadges = document.createElement('div'); piBadges.className = 'fp-pi-badges';
+  const chipShopee = document.createElement('span'); chipShopee.className = 'fp-chip fp-chip-shopee'; chipShopee.textContent = 'Shopee';
+  const chipTiktok = document.createElement('span'); chipTiktok.className = 'fp-chip fp-chip-tiktok'; chipTiktok.textContent = 'TikTok';
   const piCta = document.createElement('a'); piCta.className = 'fp-pi-cta';
   piCta.href = PI_ZALO_URL; piCta.target = '_blank'; piCta.rel = 'noopener noreferrer';
   piCta.textContent = 'Quét mã vào nhóm Zalo →';
-  piInfo.append(piTitle, piSub, piCta);
+  piBadges.append(chipShopee, chipTiktok, piCta);
+  piInfo.append(piHead, piSub, piBadges);
 
   const piQrBtn = document.createElement('button'); piQrBtn.type = 'button'; piQrBtn.className = 'fp-pi-qr-btn';
   piQrBtn.title = 'Bấm để phóng to mã QR nhóm Zalo';
-  piQrBtn.appendChild(makeZaloQrSvg());
+  const piQrTag = document.createElement('span'); piQrTag.className = 'fp-pi-qr-tag'; piQrTag.textContent = 'QUÉT ZALO';
+  piQrBtn.append(makeZaloQrSvg(), piQrTag);
   piQrBtn.addEventListener('click', openQrModal);
-  piBanner.append(piInfo, piQrBtn);
+  piBanner.append(piArtWrap, piInfo, piQrBtn);
 
   const footer = document.createElement('div'); footer.className = 'fp-footer';
   const footerPrefix = document.createTextNode('made by ');
