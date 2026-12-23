@@ -6,8 +6,8 @@
   const FAV_STORAGE_KEY = `fpt_music_favs_${TARGET_POST_ID}`;
   const API_PROXY_ORIGIN = 'https://api-place.fpt.com';
   const API_PROXY_PREFIX = `${API_PROXY_ORIGIN}/api/rest/proxy`;
-  const EXPAND_MORE_RE = /^Xem thêm bình luận$/i;
-  const EXPAND_REPLY_RE = /^Xem(?:\s+thêm|\s+tất\s+cả)?(?:\s+\d+)?\s+phản hồi$/i;
+  const EXPAND_MORE_RE = /^(?:Xem(?:\s+thêm|\s+tất\s+cả)?(?:\s+\d+)?\s+bình luận(?:\s*\(\d+\))?|(?:View|See|Show|Load)(?:\s+(?:more|all|previous))?(?:\s+\d+)?\s+comments?(?:\s*\(\d+\))?)$/i;
+  const EXPAND_REPLY_RE = /^(?:Xem(?:\s+thêm|\s+tất\s+cả)?(?:\s+\d+)?\s+phản hồi(?:\s*\(\d+\))?|(?:View|See|Show|Load)(?:\s+(?:more|all|previous))?(?:\s+\d+)?\s+repl(?:y|ies)(?:\s*\(\d+\))?)$/i;
 
   if (!location.href.includes(TARGET_POST_ID)) {
     location.href = TARGET_URL;
@@ -79,7 +79,7 @@
   function cleanTitle(raw, idx) {
     if (!raw) return `Bài hát #${idx + 1}`;
     const rawLines = raw.split(/\n+/).map(s => s.trim()).filter(Boolean);
-    const replyIdx = rawLines.findIndex(s => /Trả lời yêu cầu của/i.test(s));
+    const replyIdx = rawLines.findIndex(s => /Trả lời yêu cầu của|Reply(?:ing)? to (?:the )?request/i.test(s));
     let t = '';
     if (replyIdx !== -1 && rawLines[replyIdx + 1]) {
       t = rawLines[replyIdx + 1];
@@ -90,7 +90,7 @@
       } else {
         t = rawLines.find(s =>
           !/^https?:\/\//i.test(s) &&
-          !/^(Kênh:|Thời lượng:|Thích|Phản hồi|Xem thêm|Xem \d+|\d+\/\d+|•|\d+\s*(phút|giờ|giây|ngày)|Minh Dang Duc)/i.test(s)
+          !/^(?:Kênh:|Channel:|Thời lượng:|Duration:|Thích$|Like$|Phản hồi$|Reply$|Đã chỉnh sửa$|Edited$|Xem thêm(?:\s+bình luận)?$|Xem\s+\d+\s+phản hồi$|View\s+(?:more|all|\d+)\s+(?:comments?|repl(?:y|ies))$|See\s+more$|\d+\/\d+$|•|\d+\s*(?:phút|giờ|giây|ngày|mins?|minutes?|hours?|hrs?|secs?|seconds?|days?)(?:\s+(?:trước|ago))?$|\d+[wdhm]$|Minh Dang Duc$)/i.test(s)
         ) || rawLines[0] || '';
       }
     }
@@ -407,7 +407,7 @@
   footerLink.target = '_blank';
   footerLink.rel = 'noopener noreferrer';
   footerLink.textContent = 'kuminhdey';
-  const footerVer = document.createTextNode(' • v1.2');
+  const footerVer = document.createTextNode(' • v1.3');
   footer.append(footerPrefix, footerLink, footerVer);
   body.append(videoWrap, nowRow, seekRow, controls, tabsRow, searchWrap, listEl, piBanner, footer);
   root.append(header, statusBar, body);
@@ -507,10 +507,18 @@
   }
 
   async function autoExpandAndLoad() {
-    if (!findTargetModal() || isExpanding) return;
+    if (isExpanding) return;
     isExpanding = true; stopRequested = false; btnExpand.classList.add('busy'); btnExpand.textContent = 'Đang mở...';
     let totalClicked = 0, idleRounds = 0, prevCount = tracks.length;
     try {
+      for (let w = 0; w < 10 && !findTargetModal() && !stopRequested; w++) {
+        setStatus('Đang chờ modal post nhạc...');
+        await sleep(300);
+      }
+      if (!findTargetModal()) {
+        setStatus(`⚠ Chưa thấy modal post nhạc (${TARGET_POST_ID.slice(0, 8)}).`, true, true);
+        return;
+      }
       for (let round = 1; round <= 35 && !stopRequested; round++) {
         const curScope = findTargetModal(); if (!curScope) break;
         const allBtns = Array.from(curScope.querySelectorAll('button')).filter(b => !b.closest('#fpt-mini-music-player') && !b.disabled);
